@@ -1,11 +1,11 @@
 provider "aws" {
-  region  = "us-east-1"
-  profile = "terraops"
+  region  = var.aws_region
+  profile = var.aws_profile
 
   default_tags {
     tags = {
-      Project     = "TerraOps"
-      Environment = "dev"
+      Project     = var.project_name
+      Environment = var.environment
       ManagedBy   = "Terraform"
     }
   }
