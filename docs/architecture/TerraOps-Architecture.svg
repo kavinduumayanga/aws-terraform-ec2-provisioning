@@ -1,126 +1,191 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="1800" viewBox="0 0 1600 900"><title>TerraOps — AWS EC2 Provisioning</title><desc>Terraform on the developer’s Mac provisions EC2 in the default VPC and stores remote state in Amazon S3. HTTP and SSH reach the instance through an internet gateway and security group. Cloud-init installs Apache from web.sh.</desc>
-<rect x="0" y="0" width="1600" height="900" rx="0" fill="white" stroke="none" stroke-width="2"/>
-<text x="800" y="62" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="43" text-anchor="middle">TerraOps — AWS EC2 Provisioning</text>
-<text x="800" y="102" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="23" text-anchor="middle">Terraform infrastructure, automated Apache setup and S3 remote state</text>
-<rect x="600" y="145" width="957" height="645" rx="19" fill="#fcfdff" stroke="#a7b8cd" stroke-width="2"/>
-<text x="630" y="184" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="24" text-anchor="start">AWS Cloud</text>
-<text x="1524" y="183" fill="#485e79" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="19" text-anchor="end">N. Virginia  /  us-east-1</text>
-<rect x="642" y="390" width="878" height="367" rx="15" fill="#f8f6ff" stroke="#af97e8" stroke-width="2"/>
-<text x="666" y="419" fill="#6639c4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="start">Default VPC</text>
-<rect x="747" y="500" width="743" height="230" rx="12" fill="#f1fbf7" stroke="#86c6af" stroke-width="2"/>
-<text x="768" y="532" fill="#05774e" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="start">Default public subnet  /  us-east-1a</text>
-<g id="developer" transform="translate(120 246)">
-<circle cx="0" cy="-7" r="28" fill="#ffcf9a" stroke="#132747" stroke-width="3"/>
-<path d="M-27 -8 Q-36 -42 1 -43 Q30 -42 29 -12 L13 -26 Q-4 -16 -22 -24Z" fill="#132747" stroke="#132747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-44 49V34Q-44 20 -17 16L0 26L17 16Q44 20 44 34V49Z" fill="#1986da" stroke="#132747" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="-35" y="27" width="70" height="40" rx="5" fill="#132747" stroke="white" stroke-width="2"/>
-<text x="0" y="55" fill="white" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="21" text-anchor="middle">&lt;/&gt;</text>
-<path d="M-41 68H41" fill="none" stroke="#132747" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3840" height="2160" viewBox="0 0 1800 1012.5" role="img" aria-labelledby="title desc">
+<title id="title">TerraOps — AWS Infrastructure Architecture</title>
+<desc id="desc">A developer runs Terraform with the terraops AWS profile. Terraform authenticates as terraform-admin, manages state and native locking in S3, and provisions an Amazon Linux 2023 instance in us-east-1a. EC2 user data runs scripts/web.sh through cloud-init to set up Apache. The instance security group permits public HTTP and SSH from one IPv4 address.</desc>
+<metadata>AWS Architecture Icons, July 2026, https://aws.amazon.com/architecture/icons/ . Terraform and Apache marks from https://github.com/devicons/devicon .</metadata>
+<rect x="0" y="0" width="1800" height="1013" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<g id="heading" transform="translate(0 0)">
+<text x="900" y="67" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#132848" text-anchor="middle">TerraOps — AWS Infrastructure Architecture</text>
+<text x="900" y="111" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#475E7B" text-anchor="middle">Terraform provisions an EC2 web server and manages remote state in Amazon S3</text>
 </g>
-<text x="120" y="349" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="24" text-anchor="middle">Developer</text>
-<text x="120" y="379" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="19" text-anchor="middle">Mac Terminal</text>
-<path d="M181 282H304" fill="none" stroke="#485e79" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(310 282) rotate(0)" d="M0 0L-13 -7V7Z" fill="#485e79"/>
-<text x="245" y="263" fill="#485e79" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="17" text-anchor="middle">terraform apply</text>
-<rect x="317" y="192" width="231" height="205" rx="15" fill="#f7f4ff" stroke="#b99beb" stroke-width="2"/>
-<g id="terraform" transform="translate(432 248)">
-<path d="M-39 -39L-15 -25V3L-39 -11Z M-11 -23L13 -9V19L-11 5Z M-11 10L13 24V52L-11 38Z" fill="#7845ec" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M17 -9L41 -23V5L17 19Z" fill="#4726a8" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="aws-cloud" transform="translate(0 0)">
+<rect x="610" y="155" width="1140" height="735" rx="0" fill="#fcfdff" stroke="#91a3b8" stroke-width="2"/>
+<g id="aws" transform="translate(610 155) scale(1.1)">
+    
+    <g id="aws-Icon-Architecture-Group-32-AWS-Cloud_32" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="aws-Rectangle" fill="#242F3E" x="0" y="0" width="40" height="40"></rect>
+        <path d="M28.993,27.9952689 L11.487,27.9762689 C9.121,27.9742689 7.154,26.1292689 7.012,23.7752689 C7.004,23.6522689 7,23.5262689 7,23.3972689 C7,20.2992689 9.091,19.2872689 10.337,18.9592689 C10.577,18.8962689 10.735,18.6662689 10.707,18.4192689 C10.676,18.1492689 10.659,17.8752689 10.659,17.5962689 C10.659,15.1322689 12.308,12.4822689 14.415,11.5632689 C15.359,11.1502689 16.232,10.9862689 17.023,10.9862689 C19.276,10.9862689 20.867,12.3152689 21.561,13.0332689 C22.329,13.8262689 22.927,14.8382689 23.34,16.0422689 C23.4,16.2192689 23.555,16.3472689 23.74,16.3742689 C23.918,16.4012689 24.109,16.3232689 24.219,16.1712689 C24.807,15.3502689 25.766,14.9822689 26.659,15.2392689 C27.782,15.5602689 28.516,16.7272689 28.62,18.3072689 C28.578,18.5762689 28.759,18.8292689 29.027,18.8772689 C30.222,19.0892689 33,19.9572689 33,23.4402689 C33,27.5892689 29.114,27.9822689 28.993,27.9952689 M29.594,17.9742689 C29.379,16.0672689 28.4,14.6962689 26.934,14.2782689 C25.899,13.9822689 24.811,14.2452689 23.989,14.9502689 C23.553,13.9362689 22.979,13.0602689 22.28,12.3382689 C20.023,10.0052689 16.933,9.37226889 14.014,10.6462689 C11.531,11.7302689 9.659,14.7182689 9.659,17.5962689 C9.659,17.7702689 9.665,17.9432689 9.676,18.1142689 C8.319,18.5732689 6,19.8752689 6,23.3972689 C6,23.5492689 6.004,23.6962689 6.014,23.8382689 C6.188,26.7162689 8.593,28.9732689 11.486,28.9762689 L29.034,28.9932689 C29.084,28.9892689 34,28.5192689 34,23.4402689 C34,19.5022689 31.003,18.3142689 29.594,17.9742689" id="aws-Fill-1" fill="#FFFFFF"></path>
+    </g>
 </g>
-<text x="432" y="327" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="24" text-anchor="middle">Terraform CLI</text>
-<text x="432" y="356" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="19" text-anchor="middle">AWS provider</text>
-<text x="432" y="380" fill="#6639c4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="18" text-anchor="middle">Profile: terraops</text>
-<rect x="896" y="211" width="624" height="146" rx="14" fill="#f0fbf5" stroke="#80cdaa" stroke-width="2"/>
-<path d="M559 282H878" fill="none" stroke="#05774e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(552 282) rotate(180)" d="M0 0L-13 -7V7Z" fill="#05774e"/>
-<path transform="translate(891 282) rotate(0)" d="M0 0L-13 -7V7Z" fill="#05774e"/>
-<text x="722" y="260" fill="#05774e" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">Read / write state</text>
-<text x="722" y="316" fill="#05774e" font-family="Arial, sans-serif" font-weight="normal" font-size="18" text-anchor="middle">Native S3 locking</text>
-<g id="s3" transform="translate(963 282)">
-<path d="M-36 -28L-26 32Q0 48 26 32L36 -28Z" fill="#45a754" stroke="#19733e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="0" cy="-28" rx="36" ry="11" fill="#daffdf" stroke="#19733e" stroke-width="3"/>
-<path d="M-15 5V-2A15 15 0 0 1 15 -2V5" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="-18" y="4" width="36" height="23" rx="4" fill="white" stroke="none" stroke-width="2"/>
-<circle cx="0" cy="14" r="4" fill="#05774e" stroke="none" stroke-width="2"/>
+<text x="669" y="186" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#132848" text-anchor="start">AWS Cloud</text>
+<text x="1723" y="187" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#475E7B" text-anchor="end">US East (N. Virginia)  /  us-east-1</text>
+<g id="identity" transform="translate(0 0)">
+<g id="iam" transform="translate(695 230) scale(1.05)">
+    
+    <g id="iam-Icon-Architecture-64-Arch_AWS-Identity-and-Access-Management_64" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="iam-Icon-Architecture-BG-64-Security-Identity-Compliance" fill="#DD344C">
+            <rect id="iam-Rectangle" x="0" y="0" width="80" height="80"></rect>
+        </g>
+        <path d="M14,59 L66,59 L66,21 L14,21 L14,59 Z M68,20 L68,60 C68,60.552 67.553,61 67,61 L13,61 C12.447,61 12,60.552 12,60 L12,20 C12,19.448 12.447,19 13,19 L67,19 C67.553,19 68,19.448 68,20 L68,20 Z M44,48 L59,48 L59,46 L44,46 L44,48 Z M57,42 L62,42 L62,40 L57,40 L57,42 Z M44,42 L52,42 L52,40 L44,40 L44,42 Z M29,46 C29,45.449 28.552,45 28,45 C27.448,45 27,45.449 27,46 C27,46.551 27.448,47 28,47 C28.552,47 29,46.551 29,46 L29,46 Z M31,46 C31,47.302 30.161,48.401 29,48.816 L29,51 L27,51 L27,48.815 C25.839,48.401 25,47.302 25,46 C25,44.346 26.346,43 28,43 C29.654,43 31,44.346 31,46 L31,46 Z M19,53.993 L36.994,54 L36.996,50 L33,50 L33,48 L36.996,48 L36.998,45 L33,45 L33,43 L36.999,43 L37,40.007 L19.006,40 L19,53.993 Z M22,38.001 L34,38.006 L34,31 C34.001,28.697 31.197,26.677 28,26.675 L27.996,26.675 C24.804,26.675 22.004,28.696 22.002,31 L22,38.001 Z M17,54.992 L17.006,39 C17.006,38.734 17.111,38.48 17.299,38.292 C17.486,38.105 17.741,38 18.006,38 L20,38.001 L20.002,31 C20.004,27.512 23.59,24.675 27.996,24.675 L28,24.675 C32.412,24.677 36.001,27.515 36,31 L36,38.007 L38,38.008 C38.553,38.008 39,38.456 39,39.008 L38.994,55 C38.994,55.266 38.889,55.52 38.701,55.708 C38.514,55.895 38.259,56 37.994,56 L18,55.992 C17.447,55.992 17,55.544 17,54.992 L17,54.992 Z M60,36 L62,36 L62,34 L60,34 L60,36 Z M44,36 L55,36 L55,34 L44,34 L44,36 Z" id="iam-AWS-Identity-and-Access-Management_Icon_64_Squid" fill="#FFFFFF"></path>
+    </g>
 </g>
-<text x="1023" y="254" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="26" text-anchor="start">Amazon S3</text>
-<text x="1023" y="289" fill="#05774e" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="start">dev/terraform.tfstate</text>
-<text x="1023" y="324" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="19" text-anchor="start">Versioning enabled  ·  SSE-S3 encryption</text>
-<path d="M432 398V461H1160V548" fill="none" stroke="#6639c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(1160 557) rotate(90)" d="M0 0L-13 -7V7Z" fill="#6639c4"/>
-<text x="411" y="438" fill="#6639c4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="19" text-anchor="end">Provisions EC2</text>
-<text x="891" y="449" fill="#6639c4" font-family="Arial, sans-serif" font-weight="normal" font-size="17" text-anchor="middle">Amazon Linux 2023 AMI  +  terraops-key  +  scripts/web.sh</text>
-<g id="browser" transform="translate(114 570)">
-<rect x="-44" y="-32" width="88" height="64" rx="7" fill="#eef7ff" stroke="#1267c7" stroke-width="3"/>
-<path d="M-43 -14H43" fill="none" stroke="#1267c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="-32" cy="-23" r="2.8" fill="#1267c7" stroke="none" stroke-width="2"/>
-<circle cx="-22" cy="-23" r="2.8" fill="#1267c7" stroke="none" stroke-width="2"/>
-<circle cx="-12" cy="-23" r="2.8" fill="#1267c7" stroke="none" stroke-width="2"/>
-<text x="0" y="18" fill="#1267c7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">www</text>
+<text x="798" y="263" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#132848" text-anchor="start">AWS IAM</text>
+<text x="798" y="299" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#475E7B" text-anchor="start">terraform-admin</text>
 </g>
-<text x="114" y="635" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle">Browser</text>
-<g id="terminal" transform="translate(114 701)">
-<rect x="-44" y="-31" width="88" height="62" rx="7" fill="#132747" stroke="none" stroke-width="2"/>
-<path d="M-24 -12L-9 0L-24 12M0 12H22" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="state" transform="translate(0 0)">
+<g id="s3" transform="translate(1080 227) scale(1.1)">
+    
+    <g id="s3-Icon-Architecture-64-Arch_Amazon-Simple-Storage-Service_64" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="s3-Icon-Architecture-BG-64-Storage" fill="#7AA116">
+            <rect id="s3-Rectangle" x="0" y="0" width="80" height="80"></rect>
+        </g>
+        <g id="s3-Icon-Service-64-Amazon-Simple-Storage-Service_64" transform="translate(12.999900, 11.999600)" fill="#FFFFFF">
+            <path d="M47.836,30.893 L48.22,28.189 C51.761,30.31 51.807,31.186 51.8060132,31.21 C51.8,31.215 51.196,31.719 47.836,30.893 L47.836,30.893 Z M45.893,30.353 C39.773,28.501 31.25,24.591 27.801,22.961 C27.801,22.947 27.805,22.934 27.805,22.92 C27.805,21.595 26.727,20.517 25.401,20.517 C24.077,20.517 22.999,21.595 22.999,22.92 C22.999,24.245 24.077,25.323 25.401,25.323 C25.983,25.323 26.511,25.106 26.928,24.761 C30.986,26.682 39.443,30.535 45.608,32.355 L43.17,49.561 C43.163,49.608 43.16,49.655 43.16,49.702 C43.16,51.217 36.453,54 25.494,54 C14.419,54 7.641,51.217 7.641,49.702 C7.641,49.656 7.638,49.611 7.632,49.566 L2.538,12.359 C6.947,15.394 16.43,17 25.5,17 C34.556,17 44.023,15.4 48.441,12.374 L45.893,30.353 Z M2,8.478 C2.072,7.162 9.634,2 25.5,2 C41.364,2 48.927,7.161 49,8.478 L49,8.927 C48.13,11.878 38.33,15 25.5,15 C12.648,15 2.843,11.868 2,8.913 L2,8.478 Z M51,8.5 C51,5.035 41.066,0 25.5,0 C9.934,0 0,5.035 0,8.5 L0.094,9.254 L5.642,49.778 C5.775,54.31 17.861,56 25.494,56 C34.966,56 45.029,53.822 45.159,49.781 L47.555,32.884 C48.888,33.203 49.985,33.366 50.866,33.366 C52.049,33.366 52.849,33.077 53.334,32.499 C53.732,32.025 53.884,31.451 53.77,30.84 C53.511,29.456 51.868,27.964 48.522,26.055 L50.898,9.293 L51,8.5 Z" id="s3-Amazon-Simple-Storage-Service-Icon_64_Squid"></path>
+        </g>
+    </g>
 </g>
-<text x="114" y="766" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle">SSH client</text>
-<path d="M173 570H507V701H173" fill="none" stroke="#1267c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M507 635H584" fill="none" stroke="#1267c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(590 635) rotate(0)" d="M0 0L-13 -7V7Z" fill="#1267c7"/>
-<text x="337" y="555" fill="#1267c7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">HTTP  /  TCP 80</text>
-<text x="337" y="599" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="18" text-anchor="middle">Public IPv4 access</text>
-<text x="337" y="685" fill="#1267c7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">SSH  /  TCP 22</text>
-<text x="337" y="731" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="18" text-anchor="middle">Developer IP only  /32</text>
-<g id="gateway" transform="translate(642 635)">
-<circle cx="0" cy="0" r="45" fill="#fff" stroke="#6639c4" stroke-width="3"/>
-<circle cx="0" cy="0" r="28" fill="none" stroke="#6639c4" stroke-width="3"/>
-<ellipse rx="13" ry="28" fill="none" stroke="#6639c4" stroke-width="3"/>
-<path d="M-27 0H27 M-23 -15H23 M-23 15H23" fill="none" stroke="#6639c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1188" y="231" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#132848" text-anchor="start">Amazon S3  ·  Remote state</text>
+<text x="1188" y="264" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#475E7B" text-anchor="start">terraops-tfstate-kavinduumayanga</text>
+<text x="1188" y="296" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00734B" text-anchor="start">dev/terraform.tfstate</text>
+<text x="1188" y="328" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#00734B" text-anchor="start">Versioning  ·  SSE-S3  ·  Native locking</text>
 </g>
-<rect x="607" y="689" width="105" height="55" rx="6" fill="#fcfdff" stroke="none" stroke-width="2"/>
-<text x="654" y="710" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="19" text-anchor="middle">Internet</text>
-<text x="654" y="733" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="19" text-anchor="middle">gateway</text>
-<path d="M690 635H764" fill="none" stroke="#1267c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(770 635) rotate(0)" d="M0 0L-13 -7V7Z" fill="#1267c7"/>
-<rect x="777" y="563" width="205" height="146" rx="12" fill="white" stroke="#a795dd" stroke-width="2"/>
-<g id="sg" transform="translate(880 603)">
-<path d="M0 -30L28 -20V0Q25 22 0 32Q-25 22 -28 0V-20Z" fill="#ede6ff" stroke="#6639c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-13 0L-3 10L14 -10" fill="none" stroke="#6639c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="network" transform="translate(0 0)">
+<rect x="673" y="401" width="1037" height="452" rx="0" fill="#faf8ff" stroke="#a085d9" stroke-width="2"/>
+<g id="vpc" transform="translate(673 401) scale(1.1)">
+    
+    <g id="vpc-Icon-Architecture-Group-32-Virtual-private-cloud-VPC_32" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="vpc-Rectangle" fill="#8C4FFF" x="0" y="0" width="40" height="40"></rect>
+        <path d="M30.9707,21.0293596 L28.0267,19.7663596 L28.0267,30.2553596 C30.5717,29.9033596 30.9587,27.2873596 30.9747,27.1683596 L30.9707,21.0293596 Z M27.0267,30.2693596 L27.0267,19.7593596 L23.9917,21.0323596 L23.9917,27.2333596 C24.0047,27.2873596 24.4367,30.0003596 27.0267,30.2693596 L27.0267,30.2693596 Z M27.3327,18.5473596 C27.4567,18.4943596 27.5987,18.4953596 27.7237,18.5483596 L31.6677,20.2403596 C31.8517,20.3193596 31.9707,20.4993596 31.9707,20.6993596 L31.9707,27.2333596 C31.7877,28.6803596 30.6137,31.2963596 27.4437,31.2963596 C24.3687,31.2963596 23.1897,28.6843596 22.9957,27.3023596 L22.9917,20.6993596 C22.9917,20.4983596 23.1127,20.3163596 23.2977,20.2383596 L27.3327,18.5473596 Z M32.9827022,19.1843596 L27.5217,16.7783596 L21.9917,19.1053596 L21.9917,26.2333596 C21.9907,26.2753596 21.9377,29.1013596 23.6487,30.8563596 C24.5657,31.7973596 25.8427,32.2753596 27.4437,32.2753596 C29.0457,32.2753596 30.3307,31.7963596 31.2627,30.8533596 C32.9977,29.0953596 32.9827022,26.2683596 32.9827022,26.2403596 L32.9827022,19.1843596 Z M31.9797,31.5503596 C30.8527,32.6943596 29.3257,33.2753596 27.4437,33.2753596 C25.5597,33.2753596 24.0397,32.6943596 22.9267,31.5483596 C20.9217,29.4853596 20.9877,26.3513596 20.9917,26.2193596 L20.9917,18.7733596 C20.9917,18.5723596 21.1117,18.3903596 21.2967,18.3123596 L27.3317,15.7723596 C27.4587,15.7203596 27.6027,15.7193596 27.7277,15.7763596 L33.6837,18.4013596 C33.8657,18.4813596 33.9827,18.6603596 33.9827,18.8583596 L33.9827,26.2333596 C33.9847,26.3583596 34.0097,29.4883596 31.9797,31.5503596 L31.9797,31.5503596 Z M10.9917,24.2363596 L18.9917,24.2363596 L18.9917,25.2363596 L10.9917,25.2363596 C8.1807,25.2363596 6.1807,23.2203596 6.0127,20.2203596 C6.0007,20.1093596 5.9997,19.9753596 5.9997,19.8413596 C5.9997,17.3323596 7.3177,15.6183596 9.8167,14.8623596 C9.7977,14.6353596 9.7847,14.3963596 9.7847,14.2153596 C9.7847,11.2993596 11.3617,8.77035958 13.8017,7.77035958 C17.0997,6.42235958 20.8437,6.87635958 22.9077,8.87435958 C23.6527,9.59835958 24.2317,10.4163596 24.6677,11.3593596 C25.2767,10.9093596 26.0677,10.6983596 27.0167,10.7453596 C28.7967,10.8353596 30.1657,12.4583596 30.4497,14.7523596 C31.9477,14.8763596 32.9347,15.6353596 33.4597,17.0603596 L32.5227,17.4063596 C32.0947,16.2493596 31.3147,15.7333596 29.9917,15.7333596 C29.7267,15.7333596 29.5077,15.5273596 29.4917,15.2633596 C29.3537,12.9253596 28.0857,11.8003596 26.9657,11.7443596 C26.0207,11.6913596 25.3207,11.9633596 24.8867,12.5353596 C24.7757,12.6803596 24.6017,12.7523596 24.4137,12.7283596 C24.2337,12.7003596 24.0817,12.5773596 24.0187,12.4053596 C23.6147,11.3023596 23.0237,10.3823596 22.2117,9.59135958 C20.4237,7.86135958 17.1217,7.49235958 14.1807,8.69635958 C12.1177,9.54135958 10.7847,11.7073596 10.7847,14.2153596 C10.7847,14.4883596 10.8197,14.9113596 10.8507,15.1743596 C10.8807,15.4253596 10.7197,15.6583596 10.4747,15.7183596 C8.1687,16.2903596 6.9997,17.6773596 6.9997,19.8413596 C6.9997,19.9423596 6.9987,20.0423596 7.0087,20.1433596 C7.1497,22.6383596 8.7117,24.2363596 10.9917,24.2363596 L10.9917,24.2363596 Z" id="vpc-Fill-1" fill="#FFFFFF"></path>
+    </g>
 </g>
-<text x="880" y="664" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">Security group</text>
-<text x="880" y="691" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="18" text-anchor="middle">terraops-web-sg</text>
-<path d="M984 635H1048" fill="none" stroke="#1267c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(1054 635) rotate(0)" d="M0 0L-13 -7V7Z" fill="#1267c7"/>
-<rect x="1060" y="563" width="406" height="146" rx="12" fill="#fff9ef" stroke="#eaae60" stroke-width="2"/>
-<g id="ec2" transform="translate(1160 607)">
-<rect x="-29" y="-29" width="58" height="58" rx="6" fill="#f0870b" stroke="none" stroke-width="2"/>
-<rect x="-17" y="-17" width="34" height="34" rx="3" fill="none" stroke="white" stroke-width="3"/>
-<path d="M-16 -34v5 M-16 29v5 M-34 -16h5 M29 -16h5" fill="none" stroke="#dc7600" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M0 -34v5 M0 29v5 M-34 0h5 M29 0h5" fill="none" stroke="#dc7600" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M16 -34v5 M16 29v5 M-34 16h5 M29 16h5" fill="none" stroke="#dc7600" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="732" y="433" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#6538BE" text-anchor="start">Default VPC</text>
+<rect x="827" y="509" width="851" height="312" rx="0" fill="#f1fbf6" stroke="#7cbc95" stroke-width="2"/>
+<g id="subnet" transform="translate(827 509) scale(1.075)">
+    
+    <g id="subnet-Icon-Architecture-Group-32-Public-subnet_32" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="subnet-Rectangle" fill="#7AA116" x="0" y="0" width="40" height="40"></rect>
+        <path d="M19.536,22.049 C20.642,22.049 21.542,22.948 21.542,24.054 C21.542,25.16 20.642,26.06 19.536,26.06 C18.43,26.06 17.53,25.16 17.53,24.054 C17.53,22.948 18.43,22.049 19.536,22.049 L19.536,22.049 Z M19.012,27.007 L19.012,30.501 L20.012,30.501 L20.012,27.012 C21.442,26.782 22.542,25.549 22.542,24.054 C22.542,22.397 21.193,21.049 19.536,21.049 C17.879,21.049 16.53,22.397 16.53,24.054 C16.53,25.532 17.604,26.757 19.012,27.007 L19.012,27.007 Z M10,33.014 L29.012,33.014 L29.012,18 L10,18 L10,33.014 Z M14.046,12.484 C14.046,9.46 16.506,7 19.529,7 C22.553,7 25.012,9.46 25.012,12.484 L25.012,17 L14.046,17 L14.046,12.484 Z M29.512,17 L26.012,17 L26.012,12.484 C26.012,8.908 23.103,6 19.529,6 C15.954,6 13.046,8.908 13.046,12.484 L13.046,17 L9.5,17 C9.223,17 9,17.224 9,17.5 L9,33.514 C9,33.79 9.223,34.014 9.5,34.014 L29.512,34.014 C29.788,34.014 30.012,33.79 30.012,33.514 L30.012,17.5 C30.012,17.224 29.788,17 29.512,17 L29.512,17 Z" id="subnet-Fill-1" fill="#FFFFFF"></path>
+    </g>
 </g>
-<text x="1160" y="664" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">Amazon EC2</text>
-<text x="1160" y="691" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="16" text-anchor="middle">terraops-web · t3.micro</text>
-<path d="M1208 613H1320" fill="none" stroke="#bd5700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(1326 613) rotate(0)" d="M0 0L-13 -7V7Z" fill="#bd5700"/>
-<text x="1267" y="596" fill="#bd5700" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="16" text-anchor="middle">cloud-init</text>
-<g id="apache" transform="translate(1373 607)">
-<path d="M-17 27Q-15 -25 26 -35Q40 -8 7 16L-5 17L1 20Z" fill="#e14352" stroke="#b6324d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-23 36L18 -24" fill="none" stroke="#822e74" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-6 16L20 -13" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="883" y="539" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00734B" text-anchor="start">Public subnet  /  us-east-1a</text>
+<g id="web-instance" transform="translate(0 0)">
+<rect x="858" y="572" width="788" height="221" rx="13" fill="white" stroke="#e69a41" stroke-width="2"/>
+<g id="ec2" transform="translate(882 594) scale(1.025)">
+    
+    <g id="ec2-Icon-Architecture-64-Arch_Amazon-EC2_64" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="ec2-Icon-Architecture-BG-64-Compute" fill="#ED7100">
+            <rect id="ec2-Rectangle" x="0" y="0" width="80" height="80"></rect>
+        </g>
+        <path d="M27,53 L52,53 L52,28 L27,28 L27,53 Z M54,28 L58,28 L58,30 L54,30 L54,34 L58,34 L58,36 L54,36 L54,39 L58,39 L58,41 L54,41 L54,45 L58,45 L58,47 L54,47 L54,51 L58,51 L58,53 L54,53 L54,53.136 C54,54.164 53.164,55 52.136,55 L52,55 L52,59 L50,59 L50,55 L46,55 L46,59 L44,59 L44,55 L41,55 L41,59 L39,59 L39,55 L35,55 L35,59 L33,59 L33,55 L29,55 L29,59 L27,59 L27,55 L26.864,55 C25.836,55 25,54.164 25,53.136 L25,53 L22,53 L22,51 L25,51 L25,47 L22,47 L22,45 L25,45 L25,41 L22,41 L22,39 L25,39 L25,36 L22,36 L22,34 L25,34 L25,30 L22,30 L22,28 L25,28 L25,27.864 C25,26.836 25.836,26 26.864,26 L27,26 L27,22 L29,22 L29,26 L33,26 L33,22 L35,22 L35,26 L39,26 L39,22 L41,22 L41,26 L44,26 L44,22 L46,22 L46,26 L50,26 L50,22 L52,22 L52,26 L52.136,26 C53.164,26 54,26.836 54,27.864 L54,28 Z M41,65.876 C41,65.944 40.944,66 40.876,66 L14.124,66 C14.056,66 14,65.944 14,65.876 L14,39.124 C14,39.056 14.056,39 14.124,39 L20,39 L20,37 L14.124,37 C12.953,37 12,37.953 12,39.124 L12,65.876 C12,67.047 12.953,68 14.124,68 L40.876,68 C42.047,68 43,67.047 43,65.876 L43,61 L41,61 L41,65.876 Z M68,14.124 L68,40.876 C68,42.047 67.047,43 65.876,43 L60,43 L60,41 L65.876,41 C65.944,41 66,40.944 66,40.876 L66,14.124 C66,14.056 65.944,14 65.876,14 L39.124,14 C39.056,14 39,14.056 39,14.124 L39,20 L37,20 L37,14.124 C37,12.953 37.953,12 39.124,12 L65.876,12 C67.047,12 68,12.953 68,14.124 L68,14.124 Z" id="ec2-Amazon-EC2_Icon_64_Squid" fill="#FFFFFF"></path>
+    </g>
 </g>
-<text x="1373" y="664" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">Apache</text>
-<text x="1373" y="691" fill="#485e79" font-family="Arial, sans-serif" font-weight="normal" font-size="18" text-anchor="middle">TerraOps site</text>
-<path d="M115 849H166" fill="none" stroke="#6639c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(172 849) rotate(0)" d="M0 0L-13 -7V7Z" fill="#6639c4"/>
-<text x="188" y="856" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="start">Provisioning</text>
-<path d="M457 849H508" fill="none" stroke="#05774e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(514 849) rotate(0)" d="M0 0L-13 -7V7Z" fill="#05774e"/>
-<text x="530" y="856" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="start">Remote state</text>
-<path d="M801 849H852" fill="none" stroke="#1267c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(858 849) rotate(0)" d="M0 0L-13 -7V7Z" fill="#1267c7"/>
-<text x="874" y="856" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="start">Network traffic</text>
-<path d="M1140 849H1191" fill="none" stroke="#bd5700" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<path transform="translate(1197 849) rotate(0)" d="M0 0L-13 -7V7Z" fill="#bd5700"/>
-<text x="1213" y="856" fill="#132747" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="bold" font-size="20" text-anchor="start">First-boot setup</text>
+<text x="985" y="624" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#132848" text-anchor="start">Amazon EC2 · terraops-web</text>
+<text x="985" y="660" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#475E7B" text-anchor="start">Amazon Linux 2023  /  t3.micro</text>
+<path d="M1352 603L1372 595L1392 603V618Q1392 636 1372 646Q1352 636 1352 618Z" stroke="#6538BE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#f1ecff"/>
+<path d="M1362 618L1370 626L1383 610" stroke="#6538BE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="1405" y="617" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132848" text-anchor="start">Security group</text>
+<text x="1405" y="650" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#475E7B" text-anchor="start">terraops-web-sg</text>
+<path d="M883 694H1621" stroke="#dce4ef" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<g id="bootstrap" transform="translate(0 0)">
+<rect x="886" y="715" width="60" height="49" rx="6" fill="#203751" stroke="none" stroke-width="2"/>
+<path d="M900 729L912 739L900 749M918 750H932" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="963" y="733" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132848" text-anchor="start">EC2 User Data</text>
+<text x="963" y="761" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#475E7B" text-anchor="start">scripts/web.sh</text>
+<path d="M1143 747H1340" stroke="#BB5400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(1346 747) rotate(0)" fill="#BB5400"/>
+<text x="1244" y="732" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#BB5400" text-anchor="middle">cloud-init</text>
+<g id="apache" transform="translate(1353 705) scale(0.546875)"><path fill="url(#apache-a)" d="M86.522.606c-2.007 1.185-5.348 4.54-9.318 9.407l3.652 6.903c2.57-3.666 5.177-6.977 7.807-9.8l.304-.325-.304.326c-.852.933-3.437 3.955-7.333 9.94 3.755-.185 9.518-.956 14.222-1.756 1.407-7.844-1.37-11.429-1.37-11.429S90.654-1.83 86.521.606Z"/><path fill="#BD202E" d="M74.234 58.596c-.467.081-.94.17-1.437.252 0 0-.007 0-.007.007l.74-.111c.23-.052.467-.096.704-.148Z"/><path fill="#BD202E" d="M74.234 58.596c-.467.081-.94.17-1.437.252 0 0-.007 0-.007.007l.74-.111c.23-.052.467-.096.704-.148Z" opacity=".35"/><path fill="#BD202E" d="M75.456 52.559s0 .007 0 0c-.007 0-.007 0-.007.007.074-.007.155-.022.23-.037.31-.044.614-.096.91-.17-.37.067-.74.133-1.133.2Z"/><path fill="#BD202E" d="M75.456 52.559s0 .007 0 0c-.007 0-.007 0-.007.007.074-.007.155-.022.23-.037.31-.044.614-.096.91-.17-.37.067-.74.133-1.133.2Z" opacity=".35"/><path fill="url(#apache-b)" d="M70.071 34.76a219.903 219.903 0 0 1 3.37-6.081 171.901 171.901 0 0 1 3.585-5.97c.067-.112.148-.23.215-.341a144.48 144.48 0 0 1 3.607-5.444l-3.651-6.904a71.1 71.1 0 0 0-.83 1.03 156.993 156.993 0 0 0-3.274 4.23 201.146 201.146 0 0 0-3.889 5.392 233.315 233.315 0 0 0-3.703 5.48 214.99 214.99 0 0 0-3.163 4.978c-.037.06-.074.126-.11.193l4.762 9.407a213.91 213.91 0 0 1 3.081-5.97Z"/><path fill="url(#apache-c)" d="M48.383 87.735a421.232 421.232 0 0 0-1.896 5.296c-.008.022-.015.052-.03.074-.089.252-.185.511-.266.763-.43 1.215-.8 2.311-1.652 4.793 1.4.637 2.526 2.325 3.592 4.236a7.624 7.624 0 0 0-2.489-5.273c6.911.31 12.867-1.437 15.948-6.489.274-.452.526-.919.755-1.43-1.4 1.778-3.14 2.526-6.407 2.348-.007 0-.014.008-.022.008.008 0 .015-.008.022-.008 4.815-2.155 7.222-4.222 9.363-7.644.504-.814 1-1.696 1.504-2.681-4.208 4.318-9.074 5.548-14.207 4.615l-3.852.422c-.126.326-.237.644-.363.97Z"/><path fill="url(#apache-d)" d="M50.183 79.12c.83-2.147 1.689-4.325 2.563-6.517a441.794 441.794 0 0 1 2.593-6.341 748.43 748.43 0 0 1 2.71-6.392c.934-2.17 1.897-4.333 2.882-6.489a352.9 352.9 0 0 1 2.948-6.34c.355-.756.726-1.511 1.089-2.26.63-1.296 1.266-2.585 1.91-3.859.038-.066.067-.14.104-.207l-4.762-9.407a6.52 6.52 0 0 1-.237.378 219.844 219.844 0 0 0-3.296 5.555 208.386 208.386 0 0 0-3.223 5.837 248.13 248.13 0 0 0-2.6 5.044c-.17.34-.333.689-.503 1.03a143.907 143.907 0 0 0-2.822 6.185 115.935 115.935 0 0 0-2.54 6.429c-.49 1.34-.927 2.63-1.334 3.874-.333 1.059-.645 2.126-.956 3.185a99.189 99.189 0 0 0-1.83 7.451l4.786 9.444c.63-1.688 1.281-3.407 1.948-5.14.2-.496.378-.985.57-1.46Z"/><path fill="url(#apache-e)" d="M42.828 76.595c-.6 3.022-1.03 6.03-1.245 9.022l-.022.31c-1.496-2.392-5.488-4.725-5.481-4.703 2.867 4.148 5.037 8.267 5.355 12.31-1.533.312-3.63-.14-6.051-1.029 2.526 2.326 4.422 2.963 5.17 3.14-2.326.149-4.74 1.742-7.178 3.579 3.563-1.452 6.445-2.03 8.504-1.563-3.274 9.258-6.548 19.48-9.83 30.339 1.008-.296 1.608-.978 1.941-1.889.585-1.963 4.46-14.866 10.54-31.806.178-.481.349-.97.526-1.452.045-.14.097-.274.149-.4.637-1.777 1.31-3.592 1.992-5.444.156-.422.311-.844.474-1.266 0-.008.008-.015.008-.023l-4.793-9.444a6.652 6.652 0 0 1-.06.319Z"/><path fill="url(#apache-f)" d="M67.723 41.5c-.14.282-.274.563-.415.845-.414.851-.83 1.718-1.259 2.607-.46.963-.918 1.94-1.385 2.948-.237.504-.474 1.015-.711 1.533a414.713 414.713 0 0 0-2.163 4.8 388.508 388.508 0 0 0-2.748 6.326c-.881 2.088-1.793 4.244-2.696 6.48-.867 2.12-1.74 4.312-2.63 6.563a411.904 411.904 0 0 0-2.392 6.208c-.037.096-.074.207-.111.303-.8 2.111-1.608 4.282-2.415 6.504-.015.051-.037.096-.052.155l3.852-.422c-.074-.015-.156-.022-.23-.037 4.6-.57 10.726-4.015 14.674-8.259 1.822-1.955 3.474-4.266 5-6.97 1.133-2.007 2.207-4.244 3.229-6.71a98.187 98.187 0 0 0 2.563-7.023c-1.06.556-2.267.97-3.6 1.252-.237.052-.474.096-.718.14-.245.045-.49.082-.741.112 0 0 .007 0 .007-.007 4.296-1.652 7-4.837 8.963-8.74-1.126.77-2.963 1.777-5.163 2.258a16.586 16.586 0 0 1-1.14.208h.014c1.496-.622 2.748-1.326 3.837-2.148.237-.178.467-.356.674-.548.333-.29.645-.593.956-.904.192-.207.377-.415.563-.63.43-.51.83-1.059 1.2-1.651.11-.186.23-.363.333-.556.148-.274.281-.548.415-.807a43.48 43.48 0 0 0 1.459-3.222c.192-.474.355-.904.503-1.319.06-.163.111-.318.163-.474.156-.452.274-.852.37-1.207.149-.534.238-.956.282-1.26-.148.112-.31.23-.504.341-1.296.778-3.518 1.474-5.31 1.808l3.533-.386-3.533.386c-.023.007-.052.007-.082.014-.185.03-.355.06-.54.082l.088-.045-12.095 1.326a.37.37 0 0 1-.045.126Z"/><path fill="url(#apache-g)" d="M81.337 17.057a182.438 182.438 0 0 0-3.518 5.651 247.572 247.572 0 0 0-3.674 6.4 280.913 280.913 0 0 0-3.289 6.155 332.218 332.218 0 0 0-3.074 6.111l12.096-1.326c3.526-1.622 5.096-3.081 6.622-5.207.4-.585.815-1.192 1.215-1.83a74.934 74.934 0 0 0 3.548-6.2c1.051-2.05 1.977-4.08 2.688-5.917a30.467 30.467 0 0 0 1.067-3.2c.222-.837.393-1.637.526-2.4-4.689.807-10.459 1.578-14.207 1.763Z"/><path fill="#BD202E" d="M73.516 58.729c-.245.044-.49.081-.741.111.252-.022.503-.067.74-.111Z"/><path fill="#BD202E" d="M73.516 58.729c-.245.044-.49.081-.741.111.252-.022.503-.067.74-.111Z" opacity=".35"/><path fill="url(#apache-h)" d="M73.516 58.729c-.245.044-.49.081-.741.111.252-.022.503-.067.74-.111Z"/><path fill="#BD202E" d="M75.449 52.566c.074-.007.155-.022.23-.037-.075.008-.149.03-.23.037Z"/><path fill="#BD202E" d="M75.449 52.566c.074-.007.155-.022.23-.037-.075.008-.149.03-.23.037Z" opacity=".35"/><path fill="url(#apache-i)" d="M75.449 52.566c.074-.007.155-.022.23-.037-.075.008-.149.03-.23.037Z"/><path fill="#BD202E" d="M75.449 52.566c.007 0 .007-.007 0 0 .007-.007.007 0 0 0Z"/><path fill="#BD202E" d="M75.449 52.566c.007 0 .007-.007 0 0 .007-.007.007 0 0 0Z" opacity=".35"/><path fill="url(#apache-j)" d="M75.449 52.566c.007 0 .007-.007 0 0 .007-.007.007 0 0 0Z"/><defs><linearGradient id="apache-a" x1="80.277" x2="107.078" y1="10.871" y2="3.42" gradientUnits="userSpaceOnUse"><stop stop-color="#F59723"/><stop offset=".312" stop-color="#F69822"/><stop offset=".838" stop-color="#E87726"/></linearGradient><linearGradient id="apache-b" x1="21.611" x2="76.124" y1="131.156" y2="14.252" gradientUnits="userSpaceOnUse"><stop offset=".323" stop-color="#9C2063"/><stop offset=".63" stop-color="#C82037"/><stop offset=".751" stop-color="#CC2135"/><stop offset="1" stop-color="#E87726"/></linearGradient><linearGradient id="apache-c" x1="39.903" x2="72.387" y1="122.505" y2="52.841" gradientUnits="userSpaceOnUse"><stop stop-color="#282661"/><stop offset=".095" stop-color="#662E8C"/><stop offset=".788" stop-color="#9E2064"/><stop offset=".949" stop-color="#CC2032"/></linearGradient><linearGradient id="apache-d" x1="23.576" x2="78.089" y1="124.078" y2="7.174" gradientUnits="userSpaceOnUse"><stop offset=".323" stop-color="#9C2063"/><stop offset=".63" stop-color="#C82037"/><stop offset=".751" stop-color="#CC2135"/><stop offset="1" stop-color="#E87726"/></linearGradient><linearGradient id="apache-e" x1="29.138" x2="57.786" y1="116.292" y2="54.855" gradientUnits="userSpaceOnUse"><stop stop-color="#282661"/><stop offset=".095" stop-color="#662E8C"/><stop offset=".788" stop-color="#9E2064"/><stop offset=".949" stop-color="#CC2032"/></linearGradient><linearGradient id="apache-f" x1="35.68" x2="90.192" y1="129.722" y2="12.818" gradientUnits="userSpaceOnUse"><stop offset=".323" stop-color="#9C2063"/><stop offset=".63" stop-color="#C82037"/><stop offset=".751" stop-color="#CC2135"/><stop offset="1" stop-color="#E87726"/></linearGradient><linearGradient id="apache-g" x1="31.692" x2="86.205" y1="136.692" y2="19.788" gradientUnits="userSpaceOnUse"><stop offset=".323" stop-color="#9C2063"/><stop offset=".63" stop-color="#C82037"/><stop offset=".751" stop-color="#CC2135"/><stop offset="1" stop-color="#E87726"/></linearGradient><linearGradient id="apache-h" x1="39.272" x2="93.784" y1="131.397" y2="14.493" gradientUnits="userSpaceOnUse"><stop offset=".323" stop-color="#9C2063"/><stop offset=".63" stop-color="#C82037"/><stop offset=".751" stop-color="#CC2135"/><stop offset="1" stop-color="#E87726"/></linearGradient><linearGradient id="apache-i" x1="38.865" x2="93.378" y1="131.208" y2="14.303" gradientUnits="userSpaceOnUse"><stop offset=".323" stop-color="#9C2063"/><stop offset=".63" stop-color="#C82037"/><stop offset=".751" stop-color="#CC2135"/><stop offset="1" stop-color="#E87726"/></linearGradient><linearGradient id="apache-j" x1="69.406" x2="81.455" y1="65.493" y2="39.654" gradientUnits="userSpaceOnUse"><stop offset=".323" stop-color="#9C2063"/><stop offset=".63" stop-color="#C82037"/><stop offset=".751" stop-color="#CC2135"/><stop offset="1" stop-color="#E87726"/></linearGradient></defs></g>
+<text x="1426" y="734" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#132848" text-anchor="start">Apache HTTPD</text>
+<text x="1426" y="763" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#475E7B" text-anchor="start">TerraOps site</text>
+</g>
+</g>
+</g>
+</g>
+<g id="operator" transform="translate(133 269)">
+<path d="M-49 26V17Q-49 4 -16 -2L0 11L16 -2Q49 4 49 17V26Z" stroke="#132848" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#408cec"/>
+<circle cx="0" cy="-30" r="27" fill="#ffd2ad" stroke="#132848" stroke-width="3"/>
+<path d="M-26 -30Q-34 -65 0 -64Q31 -64 27 -30L13 -45Q-9 -35 -21 -43Z" stroke="#132848" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#132848"/>
+<rect x="-43" y="14" width="86" height="51" rx="6" fill="#eef6ff" stroke="#132848" stroke-width="3"/>
+<text x="0" y="48" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#1266C6" text-anchor="middle">&lt;/&gt;</text>
+<path d="M-50 66H50" stroke="#132848" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="0" y="104" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#132848" text-anchor="middle">Developer</text>
+<text x="0" y="136" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#475E7B" text-anchor="middle">Mac Terminal</text>
+</g>
+<g id="cli" transform="translate(0 0)">
+<rect x="338" y="202" width="233" height="220" rx="15" fill="#f8f5ff" stroke="#b49be4" stroke-width="2"/>
+<g id="terraform" transform="translate(407 211) scale(0.734375)"><g fill-rule="evenodd"><path d="M77.941 44.5v36.836L46.324 62.918V26.082zm0 0" fill="#5c4ee5"/><path d="M81.41 81.336l31.633-18.418V26.082L81.41 44.5zm0 0" fill="#4040b2"/><path d="M11.242 42.36L42.86 60.776V23.941L11.242 5.523zm0 0M77.941 85.375L46.324 66.957v36.82l31.617 18.418zm0 0" fill="#5c4ee5"/></g></g>
+<text x="455" y="330" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#132848" text-anchor="middle">Terraform CLI</text>
+<text x="455" y="364" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#475E7B" text-anchor="middle">AWS provider</text>
+<text x="455" y="397" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#6538BE" text-anchor="middle">Profile: terraops</text>
+<path d="M202 285H325" stroke="#4b607c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(331 285) rotate(0)" fill="#4b607c"/>
+<text x="267" y="267" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#4b607c" text-anchor="middle">apply</text>
+<g id="folder" transform="translate(219 432)">
+<path d="M0 4V-22H22L30 -14H61V26H0Z" stroke="#1266C6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#e6f2ff"/>
+<path d="M0 -3H68L60 26H0Z" stroke="#1266C6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#c6e3ff"/>
+</g>
+<text x="249" y="488" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#132848" text-anchor="middle">Terraform files</text>
+<path d="M249 398V368H327" stroke="#4b607c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(334 368) rotate(0)" fill="#4b607c"/>
+</g>
+<g id="control" transform="translate(0 0)">
+<path d="M572 274H681" stroke="#4b607c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(691 274) rotate(0)" fill="#4b607c"/>
+<text x="650" y="256" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#4b607c" text-anchor="middle">Auth</text>
+<path d="M585 361H1124V328" stroke="#00734B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(575 361) rotate(180)" fill="#00734B"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(1124 319) rotate(-90)" fill="#00734B"/>
+<text x="850" y="349" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00734B" text-anchor="middle">Read / write state</text>
+<path d="M455 423V474H1250V558" stroke="#6538BE" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(1250 570) rotate(90)" fill="#6538BE"/>
+<text x="527" y="507" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#6538BE" text-anchor="middle">Provisions EC2</text>
+<text x="1010" y="460" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#6538BE" text-anchor="middle">Amazon Linux AMI  +  terraops-key  +  user data</text>
+</g>
+<g id="access" transform="translate(0 0)">
+<rect x="85" y="566" width="96" height="70" rx="8" fill="#eef6ff" stroke="#1266C6" stroke-width="3"/>
+<path d="M86 587H180" stroke="#1266C6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="99" cy="577" r="3" fill="#1266C6"/>
+<circle cx="111" cy="577" r="3" fill="#1266C6"/>
+<circle cx="123" cy="577" r="3" fill="#1266C6"/>
+<text x="133" y="619" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1266C6" text-anchor="middle">www</text>
+<text x="133" y="672" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#132848" text-anchor="middle">Browser</text>
+<rect x="85" y="740" width="96" height="70" rx="8" fill="#132848" stroke="none" stroke-width="2"/>
+<path d="M105 759L123 775L105 791M133 791H158" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="133" y="845" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#132848" text-anchor="middle">SSH client</text>
+<path d="M196 603H501V774H196" stroke="#1266C6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="347" y="585" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#1266C6" text-anchor="middle">HTTP  /  TCP 80</text>
+<text x="347" y="635" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#475E7B" text-anchor="middle">Public IPv4 access</text>
+<text x="347" y="757" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#1266C6" text-anchor="middle">SSH  /  TCP 22</text>
+<text x="347" y="807" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#475E7B" text-anchor="middle">Developer IP only  /32</text>
+<rect x="627" y="644" width="92" height="89" rx="5" fill="white" stroke="none" stroke-width="2"/>
+<g id="gateway" transform="translate(631 647) scale(1.75)">
+    
+    <g id="gateway-Icon-Resource-Networking-and-Content-Delivery-Res_Amazon-VPC_Internet-Gateway_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M33.4312,35.1778 L31.9332,35.1778 L31.9332,17.5018 C31.9332,17.1088 31.7022,16.7518 31.3442,16.5908 L31.2522,16.5488 C29.2432,15.6418 27.1642,14.7028 24.1762,14.7028 C21.0532,14.7028 18.7612,15.7118 16.4952,16.8368 C16.1552,17.0058 15.9402,17.3528 15.9402,17.7328 L15.9402,35.1778 L14.4772,35.1778 L14.4772,16.3118 C16.9112,14.3328 20.4202,13.2048 24.1862,13.2048 C27.6872,13.2048 31.0252,14.2018 33.4312,15.9528 L33.4312,35.1778 Z M24.1862,11.2048 C19.7612,11.2048 15.6172,12.6238 12.8152,15.0998 C12.6002,15.2888 12.4772,15.5618 12.4772,15.8488 L12.4772,36.1778 C12.4772,36.7308 12.9242,37.1778 13.4772,37.1778 L16.9402,37.1778 C17.4932,37.1778 17.9402,36.7308 17.9402,36.1778 L17.9402,18.3558 C19.8592,17.4288 21.7192,16.7028 24.1762,16.7028 C26.5112,16.7028 28.2092,17.3778 29.9332,18.1488 L29.9332,36.1778 C29.9332,36.7308 30.3802,37.1778 30.9332,37.1778 L34.4312,37.1778 C34.9842,37.1778 35.4312,36.7308 35.4312,36.1778 L35.4312,15.4578 C35.4312,15.1538 35.2922,14.8658 35.0532,14.6748 C32.2792,12.4698 28.3182,11.2048 24.1862,11.2048 L24.1862,11.2048 Z M23.9542,43.9088 C12.9522,43.9088 3.9992,34.9568 3.9992,23.9538 C3.9992,12.9508 12.9522,3.9998 23.9542,3.9998 C34.9572,3.9998 43.9092,12.9508 43.9092,23.9538 C43.9092,34.9568 34.9572,43.9088 23.9542,43.9088 L23.9542,43.9088 Z M23.9542,1.9998 C11.8482,1.9998 1.9992,11.8488 1.9992,23.9538 C1.9992,36.0608 11.8482,45.9088 23.9542,45.9088 C36.0602,45.9088 45.9092,36.0608 45.9092,23.9538 C45.9092,11.8488 36.0602,1.9998 23.9542,1.9998 L23.9542,1.9998 Z" id="gateway-AWS-Amazon-VPC_Internet-gateway_Resource-Icon_light-bg" fill="#8C4FFF"></path>
+    </g>
+</g>
+<path d="M501 689H617" stroke="#1266C6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(623 689) rotate(0)" fill="#1266C6"/>
+<path d="M723 689H847" stroke="#1266C6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(853 689) rotate(0)" fill="#1266C6"/>
+<rect x="615" y="737" width="117" height="62" rx="2" fill="#fcfdff" stroke="none" stroke-width="2"/>
+<text x="673" y="759" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#132848" text-anchor="middle">Internet</text>
+<text x="673" y="785" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#132848" text-anchor="middle">gateway</text>
+</g>
+<g id="legend" transform="translate(0 0)">
+<path d="M115 949H168" stroke="#4b607c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(174 949) rotate(0)" fill="#4b607c"/>
+<text x="188" y="957" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#132848" text-anchor="start">CLI and IAM</text>
+<path d="M424 949H477" stroke="#6538BE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(483 949) rotate(0)" fill="#6538BE"/>
+<text x="497" y="957" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#132848" text-anchor="start">Provisioning</text>
+<path d="M755 949H808" stroke="#00734B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(814 949) rotate(0)" fill="#00734B"/>
+<text x="828" y="957" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#132848" text-anchor="start">Remote state</text>
+<path d="M1080 949H1133" stroke="#1266C6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(1139 949) rotate(0)" fill="#1266C6"/>
+<text x="1153" y="957" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#132848" text-anchor="start">Network traffic</text>
+<path d="M1420 949H1473" stroke="#BB5400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M0 0L-14 -7V7Z" transform="translate(1479 949) rotate(0)" fill="#BB5400"/>
+<text x="1493" y="957" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#132848" text-anchor="start">First boot</text>
+</g>
 </svg>
