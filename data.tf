@@ -47,7 +47,7 @@ data "aws_subnets" "default" {
   }
 
   filter {
-  name   = "availability-zone"
-  values = ["us-east-1a"]
+    name   = "availability-zone"
+    values = ["us-east-1a"]
   }
 }
