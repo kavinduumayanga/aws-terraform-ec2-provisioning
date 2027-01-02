@@ -39,3 +39,8 @@ variable "security_group_name" {
   type        = string
   default     = "terraops-web-sg"
 }
+
+variable "ssh_cidr" {
+  description = "Public IPv4 address allowed to access EC2 via SSH"
+  type        = string
+}
