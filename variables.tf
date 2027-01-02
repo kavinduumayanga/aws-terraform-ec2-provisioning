@@ -43,9 +43,4 @@ variable "security_group_name" {
 variable "ssh_cidr" {
   description = "Public IPv4 address allowed to access EC2 via SSH"
   type        = string
-
-  validation {
-    condition     = can(cidrnetmask(var.ssh_cidr)) && endswith(var.ssh_cidr, "/32")
-    error_message = "Set ssh_cidr to a single IPv4 address with a /32 prefix."
-  }
 }
