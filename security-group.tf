@@ -10,7 +10,7 @@ resource "aws_security_group" "terraops-web-sg" {
 
 resource "aws_vpc_security_group_ingress_rule" "allow_ssh" {
   security_group_id = aws_security_group.terraops-web-sg.id
-  cidr_ipv4         = "112.134.222.47/32"
+  cidr_ipv4         = "112.134.219.251/32"
   from_port         = 22
   ip_protocol       = "tcp"
   to_port           = 22
